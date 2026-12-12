@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Composer votre menu</title>
+</head>
+<body>
+
+  <h1>Composer votre menu</h1>
+  <hr>
+  <p>Choisissez une entrée, un plat et un dessert, puis appuyez sur le bouton "Facture"</p>
+
+  <label>
+    <strong>Entrée</strong><br>
+    <select id="entree">
+      <option value="0">--Choisir--</option>
+      <option value="6000">Salade composée</option>
+      <option value="4500">Soupe du jour</option>
+    </select>
+  </label>
+
+  <label>
+    <strong>Plat principal</strong><br>
+    <select id="plat">
+      <option value="0">--Choisir--</option>
+      <option value="10000">Mosli</option>
+      <option value="12000">Couscous agneau</option>
+    </select>
+  </label>
+
+  <label>
+    <strong>Dessert</strong><br>
+    <select id="dessert">
+      <option value="0">--Choisir--</option>
+      <option value="5000">Tiramisu</option>
+      <option value="4000">Salade de fruits</option>
+    </select>
+  </label>
+
+  <br><br>
+  <button type="button" onclick="calculerFacture()">Facture</button>
+  <br><br>
+
+  <textarea id="facture" rows="8" cols="45" readonly></textarea>
+
+  <script>
+    function ajouterLigne(selectEl, lignes) {
+      const prix = Number(selectEl.value);
+      const nom = selectEl.options[selectEl.selectedIndex].text;
+
+      if (prix > 0) {
+        lignes.push(`${nom.padEnd(20)} ${prix} DT`);
+      }
+      return prix;
+    }
+
+    function calculerFacture() {
+      const entree = document.getElementById("entree");
+      const plat = document.getElementById("plat");
+      const dessert = document.getElementById("dessert");
+      const zone = document.getElementById("facture");
+
+      const lignes = ["Prix à payer:"];
+      let total = 0;
+
+      total += ajouterLigne(entree, lignes);
+      total += ajouterLigne(plat, lignes);
+      total += ajouterLigne(dessert, lignes);
+
+      lignes.push("");
+      lignes.push(`Prix total: ${total}`);
+
+      zone.value = lignes.join("\n");
+    }
+  </script>
+
+</body>
+</html>
